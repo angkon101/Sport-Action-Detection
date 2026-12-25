@@ -10,7 +10,7 @@ import time
 import torch
 from tqdm import tqdm
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -91,5 +91,5 @@ def repair_features(data_dir: Path, feat_dir: Path):
 
 
 if __name__ == "__main__":
-    PROJECT_ROOT = Path(__file__).resolve().parent.parent
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
     repair_features(PROJECT_ROOT / "Model Data", PROJECT_ROOT / "data" / "features")

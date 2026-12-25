@@ -1,9 +1,9 @@
 """Interactive Live Real-Time & Video Validation Demo for Sports Action Recognition.
 
 Runs on local machine (VS Code / PowerShell):
-- Live Webcam Scanning: python demo_realtime.py --camera 0
-- Custom Video File Test: python demo_realtime.py --video path/to/sport_video.mp4
-- Random Test Video Sample: python demo_realtime.py --sample
+- Live Webcam Scanning: python apps/demo_realtime.py --camera 0
+- Custom Video File Test: python apps/demo_realtime.py --video path/to/sport_video.mp4
+- Random Test Video Sample: python apps/demo_realtime.py --sample
 """
 
 import argparse
@@ -19,7 +19,7 @@ import numpy as np
 import torch
 
 # Ensure repository root is on sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -291,10 +291,10 @@ def main():
 
     # If neither camera nor video specified
     print("Please specify an action:")
-    print("  python demo_realtime.py --camera 0                # Scan live webcam")
-    print("  python demo_realtime.py --video my_sport.mp4      # Test any video")
-    print("  python demo_realtime.py --sample                  # Test random sample from dataset")
-    print("  python demo_realtime.py --sample --output out.mp4 # Test and save video")
+    print("  python apps/demo_realtime.py --camera 0                # Scan live webcam")
+    print("  python apps/demo_realtime.py --video my_sport.mp4      # Test any video")
+    print("  python apps/demo_realtime.py --sample                  # Test random sample from dataset")
+    print("  python apps/demo_realtime.py --sample --output out.mp4 # Test and save video")
 
 
 if __name__ == "__main__":

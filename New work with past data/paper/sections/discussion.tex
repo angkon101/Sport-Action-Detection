@@ -1,0 +1,19 @@
+% ==============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+% ==============================================================================
+% Findings paragraph written after the v2 runs.
+
+\textbf{Limitations.}
+(i) \emph{Frozen, generic extractors.} All four streams come from frozen COCO/ImageNet models. COCO has no category for a hammer, discus, javelin, hockey stick, foil or barbell, so the object and HOI streams are empty or wrong for many sports; a sports-specific or open-vocabulary detector would likely change the stream ablation substantially. Fine-tuning a video backbone end to end~\cite{tran2018closer,feichtenhofer2019slowfast} was outside our 4\,GB compute budget.
+(ii) \emph{2D, single-person geometry.} Only the most confident person and object per frame are used, and geometry is in image coordinates, which ignores depth, team interactions and camera motion.
+(iii) \emph{Benchmark.} The 82-way label space mixes UCF101 classes with viewpoint-specific UCF Sports classes of 5--22 clips that overlap semantically with UCF101 classes. Results on those 13 classes rest on very few test clips and should be read with their confidence intervals. We evaluate only UCF101 split-1 groups. Other splits and other datasets (e.g.\ FineGym~\cite{shao2020finegym}) are needed before claiming generality.
+(iv) \emph{Explanations are descriptive.} Gate weights, attention weights and input gradients show what the model uses, not what is causally necessary; the masking experiments are the only interventional evidence we provide~\cite{chefer2021transformer}.
+
+\textbf{Reproducibility.} Each number in this paper is produced by a script in the released code from logged per-seed runs. The splits, the per-clip raw detections and the configuration of every experiment are included, so the full study, including the audit of the original evaluation, can be re-run on a single 4\,GB GPU.
+
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ==============================================================================
+% Written after the v2 runs.

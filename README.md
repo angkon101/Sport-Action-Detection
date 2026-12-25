@@ -69,13 +69,13 @@ A State-of-the-Art Deep Learning Framework for Fine-Grained Sports Action Recogn
 
 ## 🚀 Execution Environments (3 Mediums)
 
-Full step-by-step instructions for all three platforms are in [**RUN_GUIDE.md**](RUN_GUIDE.md):
+Full step-by-step instructions for all three platforms are in [**docs/RUN_GUIDE.md**](docs/RUN_GUIDE.md):
 
 | Platform | Runner / Notebook | Description |
 | :--- | :--- | :--- |
-| **💻 Local Machine** | [`run_local.py`](run_local.py) & [`notebooks/3_Local_Machine_HOI_BiLSTM.ipynb`](notebooks/3_Local_Machine_HOI_BiLSTM.ipynb) | Runs locally on Windows with NVIDIA GPU (GTX 1650+). |
+| **💻 Local Machine** | [`pipelines/run_local.py`](pipelines/run_local.py) & [`notebooks/3_Local_Machine_HOI_BiLSTM.ipynb`](notebooks/3_Local_Machine_HOI_BiLSTM.ipynb) | Runs locally on Windows with NVIDIA GPU (GTX 1650+). |
 | **☁️ Google Colab** | [`notebooks/1_Google_Colab_HOI_BiLSTM.ipynb`](notebooks/1_Google_Colab_HOI_BiLSTM.ipynb) | Cloud execution with T4 / V100 GPU and automated Google Drive backup. |
-| **⚡ Kaggle** | [`notebooks/2_Kaggle_HOI_BiLSTM.ipynb`](notebooks/2_Kaggle_HOI_BiLSTM.ipynb) | Cloud execution with Tesla P100 GPU and output zip download. |
+| **⚡ Kaggle** | [`notebooks/Kaggle_Full_Dataset_Training_and_MultiAction_XAI.ipynb`](notebooks/Kaggle_Full_Dataset_Training_and_MultiAction_XAI.ipynb) & [`notebooks/Kaggle_Master_Benchmark_and_XAI.ipynb`](notebooks/Kaggle_Master_Benchmark_and_XAI.ipynb) | Cloud execution on Tesla P100 / T4 with full-dataset training & Multi-Action XAI. |
 
 ---
 
@@ -85,10 +85,10 @@ We provide **4 complete environments** to test custom sports videos or scan live
 
 | Interface | Launch Command | Target Audience / Environment |
 | :--- | :--- | :--- |
-| **🌐 Streamlit Web App** | `streamlit run app_streamlit.py` | Browser-based interactive dashboard with drag-and-drop video upload, side-by-side video playback, and Top-5 probability bars. |
-| **🖥️ Native Desktop GUI** | `python app_desktop.py` | Standalone native Windows Tkinter GUI app with file picker, instant video analysis, and looping OpenCV preview. |
-| **☁️ Cloud Gradio App** | `python app_web.py --share` | Colab / Kaggle cloud app with a public shareable URL and direct webcam recording in browser. |
-| **📹 Real-Time Webcam Scanner** | `python demo_realtime.py --camera 0` | Asynchronous multi-threaded live webcam scanner running at **30+ FPS** without UI freezing. |
+| **🌐 Streamlit Web App** | `streamlit run apps/app_streamlit.py` | Browser-based interactive dashboard with drag-and-drop video upload, side-by-side video playback, and Top-5 probability bars. |
+| **🖥️ Native Desktop GUI** | `python apps/app_desktop.py` | Standalone native Windows Tkinter GUI app with file picker, instant video analysis, and looping OpenCV preview. |
+| **☁️ Cloud Gradio App** | `python apps/app_web.py --share` | Colab / Kaggle cloud app with a public shareable URL and direct webcam recording in browser. |
+| **📹 Real-Time Webcam Scanner** | `python apps/demo_realtime.py --camera 0` | Asynchronous multi-threaded live webcam scanner running at **30+ FPS** without UI freezing. |
 
 ---
 
@@ -127,19 +127,19 @@ All generated figures are stored in `diagrams/M7/`:
 
 ```powershell
 # 1. Run inference on any custom video:
-python demo_realtime.py --video "path/to/video.mp4"
+python apps/demo_realtime.py --video "path/to/video.mp4"
 
 # 2. Launch the Streamlit Web Dashboard:
-streamlit run app_streamlit.py
+streamlit run apps/app_streamlit.py
 
 # 3. Launch the Native Windows GUI:
-python app_desktop.py
+python apps/app_desktop.py
 
 # 4. Evaluate the trained CMAT-HOI model on the test split:
-python run_local.py --test --checkpoint checkpoints/M7/best_model.pth
+python pipelines/run_local.py --test --checkpoint checkpoints/M7/best_model.pth
 
 # 5. Train CMAT-HOI from scratch:
-python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
+python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
 ```
 
 ---
@@ -147,39 +147,45 @@ python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --bat
 ## 📁 Repository Structure
 
 ```text
-├── Model Data/                      # 70/30 Stratified Split per sports class
-│   ├── Train/                       # 6,408 videos across 82 categories
-│   └── Test/                        # 2,743 videos across 82 categories
-├── data/
-│   ├── features/                    # Pre-extracted 4-stream multimodal .pt files (0 NaNs)
-│   │   ├── Train/                   # 6,408 tensor files
-│   │   └── Test/                    # 2,743 tensor files
-│   └── splits/                      # Stratified split JSON index files
-├── diagrams/
-│   └── M7/                          # 7 thesis publication figures + metrics report
-├── checkpoints/
-│   └── M7/                          # Best trained CMAT-HOI model (best_model.pth)
-├── src/
-│   ├── models/
-│   │   ├── hoi_transformer.py       # CMAT-HOI: Cross-Modal Attention Transformer (Proposed)
-│   │   └── hoi_bilstm.py            # Legacy BiLSTM + Temporal Attention baseline
-│   ├── extractors/
-│   │   ├── hoi_feature_extractor.py # ResNet-50 + Keypoint R-CNN + Faster R-CNN
-│   │   └── batch_extract_features.py# Resumable batch feature extractor
-│   ├── datasets/
-│   │   └── hoi_dataset.py           # Preloaded PyTorch Dataset (0ms RAM seek)
-│   ├── utils/
-│   │   ├── losses.py                # FocalLossWithSmoothing & SoftTargetCrossEntropy
-│   │   ├── augmentation.py          # MultimodalAugmentor (Mixup, Jitter, Masking)
-│   │   ├── metrics.py               # Top-1/Top-5 accuracy & AverageMeter
-│   │   └── visualizer.py            # Publication diagram generators
+├── apps/                            # Interactive GUIs & real-time webcam apps
+│   ├── app_streamlit.py             # Interactive Streamlit Web Dashboard
+│   ├── app_desktop.py               # Standalone Tkinter Native Windows GUI
+│   ├── app_web.py                   # Cloud Gradio Web App with webcam recording
+│   └── demo_realtime.py             # Threaded real-time webcam scanner (30+ FPS)
+├── pipelines/                       # CLI training, evaluation & packaging runners
+│   ├── run_local.py                 # Dedicated Local Machine CLI Runner
+│   ├── run_all.py                   # Standalone end-to-end pipeline
+│   ├── train_hoi.py                 # HOI-BiLSTM training script
+│   └── package_project_for_colab.py # Lightweight codebase packager
+├── notebooks/                       # Colab, Kaggle & Local Jupyter notebooks
+├── scripts/                         # Organized utilities by function
+│   ├── diagrams/                    # Architecture & Draw.io figure generators
+│   ├── notebooks/                   # Kaggle notebook builder scripts
+│   ├── reporting/                   # Execution log & PDF report compilers
+│   ├── xai/                         # Explainable AI (XAI) saliency runners
+│   └── data/                        # Tensor repair & GitHub batch push tools
+├── src/                             # Core multimodal PyTorch codebase
+│   ├── models/                      # CMAT-HOI Transformer & BiLSTM models
+│   ├── extractors/                  # ResNet-50 + Keypoint R-CNN + Faster R-CNN
+│   ├── datasets/                    # Preloaded PyTorch Dataset (0ms RAM seek)
+│   ├── utils/                       # Losses, augmentations, metrics & plots
 │   └── inference.py                 # Multi-stream video inference & HUD annotator
-├── app_streamlit.py                 # Interactive Streamlit Web Dashboard
-├── app_desktop.py                   # Standalone Tkinter Native Windows GUI
-├── app_web.py                       # Cloud Gradio Web App with webcam recording
-├── demo_realtime.py                 # Threaded real-time webcam scanner (30+ FPS)
-├── run_local.py                     # Dedicated Local Machine CLI Runner
-├── RUN_GUIDE.md                     # Step-by-step master execution guide
+├── configs/                         # YAML experiment configurations
+├── checkpoints/M7/                  # Best trained CMAT-HOI model (best_model.pth)
+├── data/
+│   ├── features/                    # Pre-extracted 4-stream multimodal .pt files
+│   ├── splits/                      # Stratified split JSON index files
+│   └── scripts/                     # Dataset split & preparation helpers
+├── Model Data/                      # 70/30 Stratified Video Split (Train/Test)
+├── Model training history/          # Training logs, CSV benchmarks & figures
+├── diagrams/                        # M7 thesis diagrams + xai/ 300 DPI figures
+├── reports/                         # Thesis Evaluation Report (.md, .html, .pdf)
+├── docs/                            # Execution guides (RUN_GUIDE.md)
+├── Paper writing/                   # LaTeX manuscripts, BibTeX & figures
+├── Related paper/                   # Literature survey, taxonomy & BibTeX
+├── Skills/                          # Curated AI research & scientific skill suites
+├── archives/                        # Local .zip backups (gitignored)
+├── README.md
 └── requirements.txt
 ```
 

@@ -15,8 +15,13 @@ import json
 import os
 from pathlib import Path
 import random
+import sys
 import time
 from typing import Dict, List, Optional, Tuple
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import cv2
 import numpy as np
@@ -668,11 +673,11 @@ def main():
 
     if not (args.split or args.extract or args.verify or args.train):
         print("Please specify a pipeline stage:")
-        print("  python run_all.py --split")
-        print("  python run_all.py --extract")
-        print("  python run_all.py --verify")
-        print("  python run_all.py --train")
-        print("  python run_all.py --all")
+        print("  python pipelines/run_all.py --split")
+        print("  python pipelines/run_all.py --extract")
+        print("  python pipelines/run_all.py --verify")
+        print("  python pipelines/run_all.py --train")
+        print("  python pipelines/run_all.py --all")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Component ablation, all four streams (test).}
+\label{tab:components_robust_group}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Model & Params & Top-1 & Top-5 & Macro-F1 \\
+\midrule
+CMAT-HOI & 5.22M & 75.7 $\pm$ 0.3 & 89.5 $\pm$ 0.9 & 68.9 $\pm$ 1.1 \\
+w/o cross-attention & 4.69M & 75.5 $\pm$ 0.5 & 89.4 $\pm$ 0.9 & 67.1 $\pm$ 0.4 \\
+GMFU $\rightarrow$ concat+linear & 5.22M & 75.0 $\pm$ 0.5 & 89.7 $\pm$ 0.3 & 68.0 $\pm$ 1.2 \\
+GMFU $\rightarrow$ mean & 4.95M & 75.1 $\pm$ 0.8 & 89.5 $\pm$ 0.9 & 67.8 $\pm$ 1.3 \\
+w/o temporal Transformer & 2.85M & \textbf{76.8 $\pm$ 0.4} & \textbf{91.2 $\pm$ 0.7} & \textbf{69.9 $\pm$ 0.7} \\
+pooling: CLS only & 4.82M & 74.4 $\pm$ 0.8 & 88.3 $\pm$ 0.9 & 66.6 $\pm$ 1.8 \\
+pooling: avg only & 4.82M & 74.4 $\pm$ 1.1 & 89.1 $\pm$ 0.5 & 66.6 $\pm$ 1.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,61 @@
+% ==============================================================================
+\section{Method}
+\label{sec:method}
+% ==============================================================================
+
+Fig.~\ref{fig:arch} summarises CMAT-HOI. A clip is represented by four synchronised streams over $T{=}16$ uniformly sampled frames; each stream is projected to a common width, pose and object tokens exchange information through bi-directional cross-attention, a gated unit fuses the four streams frame by frame, and a temporal Transformer with multi-scale pooling produces the class scores.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{architecture.pdf}
+\caption{CMAT-HOI. Four frozen extractors produce visual, pose, object and limb--object (HOI) sequences. Stems map each to $d{=}256$; pose and object tokens attend to each other; the GMFU computes frame-wise softmax weights over the four streams; a 3-layer Pre-LN Transformer with a [CLS] token models time, and four pooled summaries feed the classifier. A stream that is absent (no detection) or dropped during training is replaced by a learned missing-token sequence.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Four-Stream Representation}
+\label{sec:features}
+Frames are decoded sequentially and sampled at indices $\mathrm{round}(\mathrm{linspace}(0, N{-}1, 16))$. All extractors are frozen torchvision models run in FP32.
+
+\textbf{Visual} $X_V\in\mathbb{R}^{T\times2048}$: global-average-pooled ResNet-50~\cite{he2016deep} features of each $224{\times}224$ ImageNet-normalised frame.
+
+\textbf{Pose} $X_P\in\mathbb{R}^{T\times85}$: Keypoint R-CNN~\cite{he2017mask} (COCO, 17 joints). The highest-scoring person with score $\ge0.5$ is kept; joint coordinates are normalised by frame size, and a per-joint confidence $\sigma(s_j)$ is computed from the keypoint heat-map score $s_j$ ($17{\times}3{=}51$ values). Joint velocities $P_t{-}P_{t-1}$ ($34$ values) are set only when a person is present in both frames.
+
+\textbf{Object} $X_O\in\mathbb{R}^{T\times7}$: Faster R-CNN~\cite{ren2015faster} (COCO). The best detection among 11 sports-related COCO categories (bicycle, frisbee, skis, snowboard, sports ball, kite, baseball bat/glove, skateboard, surfboard, tennis racket) with score $>0.25$ is selected, falling back to the best non-person detection with score $>0.35$. It is encoded as $[c_x,c_y,w,h,v_x,v_y,m_t]$ (normalised centre and size, centre velocity between consecutive detected frames, presence flag).
+
+\textbf{HOI geometry} $X_H\in\mathbb{R}^{T\times16}$: for the wrists and ankles $j\in\{9,10,15,16\}$, the distance $d_{t,j}$ from joint to object centre, the unit direction $(u_x,u_y)$, and the distance rate $d_{t,j}{-}d_{t-1,j}$; all zero unless both a person and an object are detected (and the rate is zero unless the previous frame is also valid).
+
+Raw detections (up to 5 persons and 15 objects per frame) are cached, so the derived streams can be recomputed without re-running the detectors. All streams are $z$-normalised per dimension with statistics computed on the training split only.
+
+\subsection{Modality Stems}
+Each stream $m$ is mapped to $d{=}256$ by
+\begin{align}
+\tilde{X}_m &= \mathrm{LN}(X_m W_m + b_m),\\
+H_m &= \mathrm{Drop}\big(\mathrm{GELU}(\tilde{X}_m + \mathrm{Conv1D}_{k=3}(\tilde{X}_m))\big),
+\end{align}
+where the residual temporal convolution aggregates three-frame context and smooths detector jitter.
+
+\textbf{Missing streams and modality dropout.} Each stream owns a learned token $e_m\in\mathbb{R}^{256}$. A stream is \emph{absent} for a clip when its detector fires in none of the 16 frames (pose: no person; object: no object; HOI: either missing); in that case $H_m$ is replaced by $e_m$ repeated over time, instead of passing normalised zeros that the model could mistake for a real observation. During training we optionally drop each stream independently with probability $p$ (at least one stream is always kept), following ModDrop~\cite{neverova2016moddrop}. Because the same mechanism is used at test time, the model is trained for the case it will meet when a detector fails.
+
+\subsection{Bi-Directional Pose--Object Cross-Attention}
+Pose and object tokens attend to each other with 4-head attention ($d_k{=}64$):
+\begin{align}
+P' &= \mathrm{LN}\big(H_P + \mathrm{Drop}(\mathrm{MHA}(H_P, H_O, H_O))\big),\\
+O' &= \mathrm{LN}\big(H_O + \mathrm{Drop}(\mathrm{MHA}(H_O, H_P, H_P))\big).
+\end{align}
+
+\subsection{Gated Multimodal Fusion Unit (GMFU)}
+With $U_t=[H_{V,t};P'_t;O'_t;H_{H,t}]\in\mathbb{R}^{1024}$, a two-layer MLP produces frame-wise convex weights
+\begin{equation}
+g_t=\mathrm{softmax}\big(W_2\,\mathrm{Drop}(\mathrm{GELU}(W_1U_t+b_1))+b_2\big)\in\Delta^{3},
+\end{equation}
+and the fused token is $F_t=\mathrm{LN}\big(\sum_m g_{t,m}X_{m,t}\big)$ with $X_{m,t}$ the (enhanced) stream tokens.
+
+\subsection{Temporal Encoder and Multi-Scale Pooling}
+Sinusoidal positional encodings are added, a learnable [CLS] token is prepended, and three Pre-LN Transformer layers~\cite{xiong2020layer} ($h{=}8$, $d_{\mathrm{ff}}{=}1024$, GELU, dropout 0.2) followed by a final LayerNorm produce $Z\in\mathbb{R}^{17\times256}$. Four summaries are concatenated: the [CLS] output, an attention-pooled vector $\sum_t\alpha_tZ_t$ with $\alpha=\mathrm{softmax}(w^\top\tanh(W_aZ_t))$ (hidden width 128), and the temporal mean and max. A head $1024{\to}512{\to}256{\to}C$ with LayerNorm, GELU and dropout (0.3, 0.2) outputs the logits.
+
+\subsection{Objective and Augmentation}
+We minimise a focal loss~\cite{lin2017focal} ($\gamma{=}1.5$) on label-smoothed targets~\cite{szegedy2016rethinking} ($\epsilon{=}0.08$):
+\begin{equation}
+\mathcal{L}=-\big(1-p_t\big)^{\gamma}\textstyle\sum_c q_c\log p_c,\qquad p_t=\textstyle\sum_c q_c p_c,
+\end{equation}
+where $q$ is the smoothed (or Mixup-mixed) target. Feature-space augmentation comprises Gaussian jitter on pose and object streams, per-sample temporal masking (one or two frames replaced by their predecessor, $p{=}0.2$), and feature Mixup~\cite{zhang2017mixup} ($p{=}0.4$, $\lambda\sim\mathrm{Beta}(0.4,0.4)$), disabled for the last 8 epochs.

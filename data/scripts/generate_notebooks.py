@@ -119,10 +119,10 @@ def create_colab_notebook(output_path: Path) -> None:
                 "outputs": [],
                 "source": [
                     "# Extract multimodal features into data/features\n",
-                    "!python run_local.py --extract --data-dir \"Model Data\" --features-dir \"data/features\"\n",
+                    "!python pipelines/run_local.py --extract --data-dir \"Model Data\" --features-dir \"data/features\"\n",
                     "\n",
                     "# Pre-flight integrity check\n",
-                    "!python run_local.py --verify --features-dir \"data/features\"",
+                    "!python pipelines/run_local.py --verify --features-dir \"data/features\"",
                 ],
             },
             {
@@ -140,7 +140,7 @@ def create_colab_notebook(output_path: Path) -> None:
                 "outputs": [],
                 "source": [
                     "# Train M7 with Cosine Annealing scheduler and AdamW\n",
-                    "!python run_local.py --train --features-dir \"data/features\" --model-mode M7 --epochs 40 --batch-size 32 --lr 0.0005",
+                    "!python pipelines/run_local.py --train --features-dir \"data/features\" --model-mode M7 --epochs 40 --batch-size 32 --lr 0.0005",
                 ],
             },
             {
@@ -218,7 +218,7 @@ def create_colab_notebook(output_path: Path) -> None:
                 "outputs": [],
                 "source": [
                     "# Launch Gradio Web App with public shareable link\n",
-                    "!python app_web.py --share",
+                    "!python apps/app_web.py --share",
                 ],
             },
         ],
@@ -348,10 +348,10 @@ def create_kaggle_notebook(output_path: Path) -> None:
                 "outputs": [],
                 "source": [
                     "# Extract features to /kaggle/working/data/features\n",
-                    "!python run_local.py --extract --data-dir \"{data_dir}\" --features-dir \"/kaggle/working/data/features\"\n",
+                    "!python pipelines/run_local.py --extract --data-dir \"{data_dir}\" --features-dir \"/kaggle/working/data/features\"\n",
                     "\n",
                     "# Pre-flight verification check\n",
-                    "!python run_local.py --verify --features-dir \"/kaggle/working/data/features\"",
+                    "!python pipelines/run_local.py --verify --features-dir \"/kaggle/working/data/features\"",
                 ],
             },
             {
@@ -368,7 +368,7 @@ def create_kaggle_notebook(output_path: Path) -> None:
                 "outputs": [],
                 "source": [
                     "# Train M7 (Full Multimodal + Attention) and generate diagrams\n",
-                    "!python run_local.py --train --features-dir \"/kaggle/working/data/features\" --model-mode M7 --epochs 40 --batch-size 32 --lr 0.0005",
+                    "!python pipelines/run_local.py --train --features-dir \"/kaggle/working/data/features\" --model-mode M7 --epochs 40 --batch-size 32 --lr 0.0005",
                 ],
             },
             {
@@ -443,7 +443,7 @@ def create_kaggle_notebook(output_path: Path) -> None:
                 "outputs": [],
                 "source": [
                     "# Launch Gradio Web App with public shareable link\n",
-                    "!python app_web.py --share",
+                    "!python apps/app_web.py --share",
                 ],
             },
         ],
@@ -537,8 +537,8 @@ def create_local_notebook(output_path: Path) -> None:
                     "## 3. Multimodal Feature Preprocessing & Extraction\n",
                     "Extracts Visual (2048-d), Pose (85-d), Object (7-d), and HOI (16-d) features on local GPU.\n",
                     "\n",
-                    "- **Option A (2-minute smoke test)**: `!python run_local.py --extract --max-per-class 2`\n",
-                    "- **Option B (Full dataset extraction)**: `!python run_local.py --extract`",
+                    "- **Option A (2-minute smoke test)**: `!python pipelines/run_local.py --extract --max-per-class 2`\n",
+                    "- **Option B (Full dataset extraction)**: `!python pipelines/run_local.py --extract`",
                 ],
             },
             {
@@ -548,10 +548,10 @@ def create_local_notebook(output_path: Path) -> None:
                 "outputs": [],
                 "source": [
                     "# Run extraction (toggle --max-per-class 2 for quick testing)\n",
-                    "!python run_local.py --extract --data-dir \"Model Data\" --features-dir \"data/features\"\n",
+                    "!python pipelines/run_local.py --extract --data-dir \"Model Data\" --features-dir \"data/features\"\n",
                     "\n",
                     "# Verify feature tensor readiness\n",
-                    "!python run_local.py --verify --features-dir \"data/features\"",
+                    "!python pipelines/run_local.py --verify --features-dir \"data/features\"",
                 ],
             },
             {
@@ -568,7 +568,7 @@ def create_local_notebook(output_path: Path) -> None:
                 "metadata": {},
                 "outputs": [],
                 "source": [
-                    "!python run_local.py --train --features-dir \"data/features\" --model-mode M7 --epochs 40 --batch-size 32 --lr 0.0005",
+                    "!python pipelines/run_local.py --train --features-dir \"data/features\" --model-mode M7 --epochs 40 --batch-size 32 --lr 0.0005",
                 ],
             },
             {
@@ -623,7 +623,7 @@ def create_local_notebook(output_path: Path) -> None:
                 "outputs": [],
                 "source": [
                     "# Launch Gradio Web App with public shareable link\n",
-                    "!python app_web.py --share",
+                    "!python apps/app_web.py --share",
                 ],
             },
         ],

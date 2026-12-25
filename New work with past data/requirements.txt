@@ -1,0 +1,16 @@
+# Tested with Python 3.11, torch 2.15 + CUDA 13.2, torchvision 0.29 (GTX 1650, 4 GB)
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+opencv-python>=4.8
+scikit-learn>=1.3
+scipy>=1.11
+pyyaml>=6.0
+matplotlib>=3.7
+pillow>=10.0
+pandas>=2.0
+# apps (optional)
+streamlit>=1.30
+gradio>=4.0
+# tests
+pytest>=7.0

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-nb_path = Path("e:/Akhi Thesis/Kaggle_Full_Dataset_Training_and_MultiAction_XAI.ipynb")
+nb_path = Path("e:/Akhi Thesis/notebooks/Kaggle_Full_Dataset_Training_and_MultiAction_XAI.ipynb")
 cells = []
 
 def add_md(text):

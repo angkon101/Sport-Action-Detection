@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-nb_path = Path("e:/Akhi Thesis/Kaggle_Master_Benchmark_and_XAI.ipynb")
+nb_path = Path("e:/Akhi Thesis/notebooks/Kaggle_Master_Benchmark_and_XAI.ipynb")
 
 cells = []
 

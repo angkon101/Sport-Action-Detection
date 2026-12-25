@@ -603,24 +603,24 @@ To quantify the exact performance contribution of each modality and architectura
 To validate real-world generalizability, we developed 4 complete operational interfaces:
 </p>
 <ol>
-    <li><strong>Interactive Streamlit Web Dashboard (<code>app_streamlit.py</code>):</strong> Features drag-and-drop video upload, side-by-side original vs annotated playback, attention metrics, and Top-5 probability bars. Launch with <code>streamlit run app_streamlit.py</code>.</li>
-    <li><strong>Native Windows Desktop GUI (<code>app_desktop.py</code>):</strong> Standalone native Tkinter application with file picker, instant video analysis, and looping OpenCV preview. Launch with <code>python app_desktop.py</code>.</li>
-    <li><strong>Live Camera Scanner (<code>demo_realtime.py</code>):</strong> Decoupled multi-threaded OpenCV scanner delivering <strong>30+ FPS</strong> live webcam prediction without UI freezing. Launch with <code>python demo_realtime.py --camera 0</code>.</li>
-    <li><strong>Cloud Gradio Web App (<code>app_web.py</code>):</strong> Generates a public HTTPS link (<code>--share</code>) for remote web browser and mobile access with in-browser webcam recording.</li>
+    <li><strong>Interactive Streamlit Web Dashboard (<code>apps/app_streamlit.py</code>):</strong> Features drag-and-drop video upload, side-by-side original vs annotated playback, attention metrics, and Top-5 probability bars. Launch with <code>streamlit run apps/app_streamlit.py</code>.</li>
+    <li><strong>Native Windows Desktop GUI (<code>apps/app_desktop.py</code>):</strong> Standalone native Tkinter application with file picker, instant video analysis, and looping OpenCV preview. Launch with <code>python apps/app_desktop.py</code>.</li>
+    <li><strong>Live Camera Scanner (<code>apps/demo_realtime.py</code>):</strong> Decoupled multi-threaded OpenCV scanner delivering <strong>30+ FPS</strong> live webcam prediction without UI freezing. Launch with <code>python apps/demo_realtime.py --camera 0</code>.</li>
+    <li><strong>Cloud Gradio Web App (<code>apps/app_web.py</code>):</strong> Generates a public HTTPS link (<code>--share</code>) for remote web browser and mobile access with in-browser webcam recording.</li>
 </ol>
 
 <h2>6. Master Execution Commands Across the 3 Mediums</h2>
 <pre># 1. Local Machine Execution (Windows PowerShell / VS Code):
-python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
-python run_local.py --test --checkpoint checkpoints/M7/best_model.pth
+python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
+python pipelines/run_local.py --test --checkpoint checkpoints/M7/best_model.pth
 
 # 2. Google Colab Cloud Execution:
 # In notebooks/1_Google_Colab_HOI_BiLSTM.ipynb with T4 GPU:
-!python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
+!python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
 
 # 3. Kaggle Cloud Execution:
 # In notebooks/2_Kaggle_HOI_BiLSTM.ipynb with Tesla P100 GPU:
-!python run_local.py --test --checkpoint checkpoints/M7/best_model.pth</pre>
+!python pipelines/run_local.py --test --checkpoint checkpoints/M7/best_model.pth</pre>
 
 <h2>7. Conclusion & Research Contributions</h2>
 <p>

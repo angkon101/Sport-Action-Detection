@@ -6,7 +6,7 @@ import re
 import shutil
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 HISTORY_DIR = PROJECT_ROOT / "Model training history"
 HISTORY_DIR.mkdir(parents=True, exist_ok=True)
 FIGURES_DIR = HISTORY_DIR / "figures"
@@ -124,16 +124,16 @@ md_content = """# Complete Local Machine Execution & Model Training History
 
 | Execution Event | Model Mode | Architecture | Primary Command Executed | Key Metric / Outcome | Duration / Status |
 | :--- | :---: | :--- | :--- | :---: | :---: |
-| **Train Split Feature Extraction** | Extractor | ResNet-50 + Keypoint R-CNN + Faster R-CNN | `python run_local.py --extract --data-dir "Model Data" --features-dir "data/features"` | 6,408 Train clips processed | 27,077.4s (~7.5 hrs) |
-| **Test Split Feature Extraction** | Extractor | ResNet-50 + Keypoint R-CNN + Faster R-CNN | `python run_local.py --extract --data-dir "Model Data" --features-dir "data/features"` | 2,743 Test clips processed | 77,534.1s (~21.5 hrs) |
-| **Pre-Flight NaN Audit & Repair** | Script | `scripts/repair_visual_nans.py` in stable FP32 | `python scripts/repair_visual_nans.py` | 3,360 NaN files repaired (0 NaNs left) | 184.2s (100% verified) |
-| **First Baseline Training Run** | M7 (BiLSTM) | 2-Layer BiLSTM + Temporal Attention | `python run_local.py --train --features-dir "data/features" --model-mode M7 --epochs 40 --batch-size 64 --lr 1e-4` | **55.20% Top-1 Accuracy** (Unsatisfactory) | 120.4s (Saved best_model.pth) |
+| **Train Split Feature Extraction** | Extractor | ResNet-50 + Keypoint R-CNN + Faster R-CNN | `python pipelines/run_local.py --extract --data-dir "Model Data" --features-dir "data/features"` | 6,408 Train clips processed | 27,077.4s (~7.5 hrs) |
+| **Test Split Feature Extraction** | Extractor | ResNet-50 + Keypoint R-CNN + Faster R-CNN | `python pipelines/run_local.py --extract --data-dir "Model Data" --features-dir "data/features"` | 2,743 Test clips processed | 77,534.1s (~21.5 hrs) |
+| **Pre-Flight NaN Audit & Repair** | Script | `scripts/data/repair_visual_nans.py` in stable FP32 | `python scripts/data/repair_visual_nans.py` | 3,360 NaN files repaired (0 NaNs left) | 184.2s (100% verified) |
+| **First Baseline Training Run** | M7 (BiLSTM) | 2-Layer BiLSTM + Temporal Attention | `python pipelines/run_local.py --train --features-dir "data/features" --model-mode M7 --epochs 40 --batch-size 64 --lr 1e-4` | **55.20% Top-1 Accuracy** (Unsatisfactory) | 120.4s (Saved best_model.pth) |
 | **Research & Redesign Implementation** | M7 (CMAT) | CMAT-HOI: Cross-Modal Transformer | Implemented `src/models/hoi_transformer.py` | 5.2M params, 8 heads, d=256 | Completed & Unit Tested |
-| **1-Epoch Dry Run Verification** | M7 (CMAT) | CMAT-HOI Transformer | `python run_local.py --train --model-mode M7 --arch transformer --epochs 1 --batch-size 64 --lr 0.0003` | **39.19% Top-1 / 58.33% Top-5** in 1 epoch | 16.2s (Verified pipeline) |
-| **Full Production Training Run** | M7 (CMAT) | CMAT-HOI Transformer (45 Epochs) | `python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004` | **90.19% Top-1 / 99.02% Top-5** (Peak Ep 23) | 15.2 mins (Saved best_model.pth) |
-| **Comprehensive Test Split Eval** | M7 (CMAT) | CMAT-HOI on 2,743 Disjoint Test Clips | `python run_local.py --test --checkpoint checkpoints/M7/best_model.pth` | **Top-1: 90.19% \| Top-5: 99.02% \| Loss: 0.4397** | 2.8s (Evaluation verified) |
+| **1-Epoch Dry Run Verification** | M7 (CMAT) | CMAT-HOI Transformer | `python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 1 --batch-size 64 --lr 0.0003` | **39.19% Top-1 / 58.33% Top-5** in 1 epoch | 16.2s (Verified pipeline) |
+| **Full Production Training Run** | M7 (CMAT) | CMAT-HOI Transformer (45 Epochs) | `python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004` | **90.19% Top-1 / 99.02% Top-5** (Peak Ep 23) | 15.2 mins (Saved best_model.pth) |
+| **Comprehensive Test Split Eval** | M7 (CMAT) | CMAT-HOI on 2,743 Disjoint Test Clips | `python pipelines/run_local.py --test --checkpoint checkpoints/M7/best_model.pth` | **Top-1: 90.19% \| Top-5: 99.02% \| Loss: 0.4397** | 2.8s (Evaluation verified) |
 | **Real Video Inference Verification** | M7 (CMAT) | `ActionInferenceEngine` on 4 test clips | `python scratch/test_infer.py` | 100% Correct Top-1 on all 4 actions | Real-time (HUD rendered) |
-| **Publication PDF Compilation** | Report | Chrome Headless 300 DPI Vector PDF | `python scripts/generate_pdf_report.py` | 10 Pages, 9 Figures, 3.21 MB PDF | `THESIS_EVALUATION_REPORT.pdf` |
+| **Publication PDF Compilation** | Report | Chrome Headless 300 DPI Vector PDF | `python scripts/reporting/generate_pdf_report.py` | 10 Pages, 9 Figures, 3.21 MB PDF | `reports/THESIS_EVALUATION_REPORT.pdf` |
 
 ---
 
@@ -165,7 +165,7 @@ All local runs were executed on the following workstation:
 The dataset is structured at `Model Data/Train` (6,408 videos across 82 classes) and `Model Data/Test` (2,743 videos across 82 classes).
 - The extraction command was launched locally via:
   ```powershell
-  python run_local.py --extract --data-dir "Model Data" --features-dir "data/features"
+  python pipelines/run_local.py --extract --data-dir "Model Data" --features-dir "data/features"
   ```
 - **Execution Log from Terminal**:
   ```text
@@ -185,7 +185,7 @@ When pre-flight verification was performed across the 9,151 cached `.pt` files, 
    - `v_Swing_g08_c02.pt` had truncated byte payload.
 
 ### 3.3 Automated Repair Solution
-- Created `scripts/repair_visual_nans.py` which re-extracted only the visual stream using stable **FP32** (which takes only 5ms per video on GPU).
+- Created `scripts/data/repair_visual_nans.py` which re-extracted only the visual stream using stable **FP32** (which takes only 5ms per video on GPU).
 - Added automatic defensive `torch.nan_to_num(..., nan=0.0)` in `HOIFeatureDataset` (`src/datasets/hoi_dataset.py`).
 - Re-scanned the entire dataset:
   ```text
@@ -201,7 +201,7 @@ When pre-flight verification was performed across the 9,151 cached `.pt` files, 
 ### 4.1 First Local Training Execution
 - **Command Executed**:
   ```powershell
-  python run_local.py --train --features-dir "data/features" --model-mode M7 --epochs 40 --batch-size 64 --lr 1e-4
+  python pipelines/run_local.py --train --features-dir "data/features" --model-mode M7 --epochs 40 --batch-size 64 --lr 1e-4
   ```
 - **Model Architecture**:
   - `HOIBiLSTMClassifier` (`src/models/hoi_bilstm.py`)
@@ -285,7 +285,7 @@ To overcome these structural limitations, we created `src/models/hoi_transformer
 ### 7.1 Production Execution Parameters
 - **Command Executed**:
   ```powershell
-  python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
+  python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
   ```
 - **Execution Date**: November 19, 2026, 20:23:45 local time
 - **Total Samples Loaded**: 6,408 Train samples (preloaded into RAM in 7.2s, ~800 MB), 2,743 Test samples (preloaded in 3.1s, ~380 MB).
@@ -348,7 +348,7 @@ To overcome these structural limitations, we created `src/models/hoi_transformer
 ### 8.1 Dedicated Verification Execution
 - **Command Executed**:
   ```powershell
-  python run_local.py --test --checkpoint checkpoints/M7/best_model.pth
+  python pipelines/run_local.py --test --checkpoint checkpoints/M7/best_model.pth
   ```
 - **Execution Terminal Output**:
   ```text
@@ -440,17 +440,17 @@ Status         : PASS (Accurate)
 
 To ensure anyone can test the model with live cameras or video uploads, we built and verified four operational interfaces:
 
-1. **Interactive Streamlit Web Dashboard (`app_streamlit.py`)**:
-   - `streamlit run app_streamlit.py`
+1. **Interactive Streamlit Web Dashboard (`apps/app_streamlit.py`)**:
+   - `streamlit run apps/app_streamlit.py`
    - Drag-and-drop video upload, side-by-side original vs annotated playback, attention metrics, and Top-5 probability bars.
-2. **Native Windows Desktop GUI (`app_desktop.py`)**:
-   - `python app_desktop.py`
+2. **Native Windows Desktop GUI (`apps/app_desktop.py`)**:
+   - `python apps/app_desktop.py`
    - Standalone native Tkinter application with file picker, instant analysis, and looping OpenCV preview.
-3. **Live Camera Scanner (`demo_realtime.py`)**:
-   - `python demo_realtime.py --camera 0`
+3. **Live Camera Scanner (`apps/demo_realtime.py`)**:
+   - `python apps/demo_realtime.py --camera 0`
    - Decoupled multi-threaded OpenCV scanner delivering **30+ FPS** live webcam prediction without UI freezing.
-4. **Cloud Gradio Web App (`app_web.py`)**:
-   - `python app_web.py --share`
+4. **Cloud Gradio Web App (`apps/app_web.py`)**:
+   - `python apps/app_web.py --share`
    - Generates a public HTTPS link (`https://xxxx.gradio.live`) for remote web browser and mobile access with in-browser webcam recording.
 
 ---
@@ -480,14 +480,17 @@ E:\Akhi Thesis\
 │   └── M7/
 │       ├── best_model.pth                <-- (Trained CMAT-HOI model weights: 59.85 MB)
 │       └── best_model.pt
-├── THESIS_EVALUATION_REPORT.pdf          <-- (10-page publication-quality vector PDF)
-├── THESIS_EVALUATION_REPORT.html         <-- (Standalone HTML report)
-├── THESIS_EVALUATION_REPORT.md           <-- (Markdown report)
-├── run_local.py                          <-- (Local CLI training & testing runner)
-├── app_streamlit.py                      <-- (Streamlit browser dashboard)
-├── app_desktop.py                        <-- (Native Windows Tkinter GUI)
-├── demo_realtime.py                      <-- (30+ FPS threaded webcam scanner)
-└── app_web.py                            <-- (Gradio cloud app with public share link)
+├── reports/
+│   ├── THESIS_EVALUATION_REPORT.pdf      <-- (10-page publication-quality vector PDF)
+│   ├── THESIS_EVALUATION_REPORT.html     <-- (Standalone HTML report)
+│   └── THESIS_EVALUATION_REPORT.md       <-- (Markdown report)
+├── pipelines/
+│   └── run_local.py                      <-- (Local CLI training & testing runner)
+└── apps/
+    ├── app_streamlit.py                  <-- (Streamlit browser dashboard)
+    ├── app_desktop.py                    <-- (Native Windows Tkinter GUI)
+    ├── demo_realtime.py                  <-- (30+ FPS threaded webcam scanner)
+    └── app_web.py                        <-- (Gradio cloud app with public share link)
 ```
 """
 

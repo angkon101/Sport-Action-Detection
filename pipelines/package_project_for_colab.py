@@ -8,7 +8,7 @@ import zipfile
 
 EXCLUDE_DIRS = {
     ".git", "__pycache__", ".venv", "venv", "env",
-    ".idea", ".vscode", "runs", "wandb", "checkpoints", "reports", "diagrams"
+    ".idea", ".vscode", "runs", "wandb", "checkpoints", "reports", "diagrams", "archives"
 }
 
 EXCLUDE_EXTS = {
@@ -30,6 +30,7 @@ def package_codebase(
     start_time = time.time()
     file_count = 0
 
+    output_zip.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output_zip, "w", zipfile.ZIP_DEFLATED) as zip_out:
         for file_path in project_root.rglob("*"):
             if file_path.is_dir():
@@ -62,16 +63,16 @@ def package_codebase(
     print(f"Time taken   : {elapsed:.2f} seconds")
     print("=" * 65)
     print("\nNow you have two ready files for Google Colab:")
-    print("1. 'Sports_Action_Codebase.zip' (Lightweight code, uploads in seconds)")
+    print("1. 'archives/Sports_Action_Codebase.zip' (Lightweight code, uploads in seconds)")
     print("2. 'ucf action.zip' (Your dataset)")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Package codebase for Colab")
-    parser.add_argument("--output", type=str, default="Sports_Action_Codebase.zip")
+    parser.add_argument("--output", type=str, default="archives/Sports_Action_Codebase.zip")
     args = parser.parse_args()
 
-    project_root = Path(__file__).resolve().parent
+    project_root = Path(__file__).resolve().parents[1]
     package_codebase(project_root, project_root / args.output)
 
 

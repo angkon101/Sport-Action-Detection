@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Test results (random protocol, mean $\pm$ s.d. over 3 seeds).}
+\label{tab:main_robust_random}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+Model & Params & Top-1 & Top-5 & Macro-F1 & UCF101 (69) & UCF Sports (13) \\
+\midrule
+ResNet-50 + temporal avg-pool (visual) & 1.10M & 95.7 $\pm$ 0.2 & \textbf{99.4 $\pm$ 0.0} & 90.0 $\pm$ 0.5 & 96.4 $\pm$ 0.2 & 51.2 $\pm$ 3.3 \\
+CMAT-HOI & 5.22M & \textbf{96.0 $\pm$ 0.4} & 98.9 $\pm$ 0.2 & \textbf{90.6 $\pm$ 0.1} & \textbf{96.6 $\pm$ 0.4} & \textbf{55.0 $\pm$ 1.1} \\
+\bottomrule
+\end{tabular}}
+\end{table}

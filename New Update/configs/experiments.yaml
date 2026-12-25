@@ -1,0 +1,43 @@
+# Every experiment reported in the paper. Each entry = model config (+ optional
+# train overrides). Run with:  python scripts/run_experiments.py --set main
+#
+# Training defaults (cmat_hoi/training/engine.py::DEFAULT_TRAIN) reproduce the
+# thesis recipe: AdamW lr 4e-4 wd 1e-4, batch 64, 45 epochs, 10% warmup + cosine,
+# focal loss (gamma 1.5) + label smoothing 0.08, Mixup p=0.4 alpha=0.4 (off for
+# the last 8 epochs), temporal masking p=0.2, kinematic jitter.
+# Checkpoint selection: best validation top-1. Test is evaluated once.
+
+seeds: [0, 1, 2]
+
+experiments:
+  # ---------------- baselines ----------------
+  visual_meanpool:      {model: meanpool_mlp, streams: [visual]}
+  allstreams_meanpool:  {model: meanpool_mlp, streams: [visual, pose, object, hoi]}
+  hoi_bilstm:           {model: hoi_bilstm}
+
+  # ---------------- proposed ----------------
+  cmat_hoi:             {model: cmat_hoi}
+  cmat_hoi_md:          {model: cmat_hoi, modality_dropout: 0.2}
+
+  # ---------------- stream ablations (full CMAT-HOI architecture) ----------------
+  streams_V:            {model: cmat_hoi, streams: [visual]}
+  streams_P:            {model: cmat_hoi, streams: [pose]}
+  streams_O:            {model: cmat_hoi, streams: [object]}
+  streams_H:            {model: cmat_hoi, streams: [hoi]}
+  streams_POH:          {model: cmat_hoi, streams: [pose, object, hoi]}
+  streams_VP:           {model: cmat_hoi, streams: [visual, pose]}
+  streams_VPO:          {model: cmat_hoi, streams: [visual, pose, object]}
+
+  # ---------------- component ablations (all four streams) ----------------
+  no_cross_attention:   {model: cmat_hoi, cross_attention: false}
+  fusion_concat:        {model: cmat_hoi, fusion: concat}
+  fusion_mean:          {model: cmat_hoi, fusion: mean}
+  no_transformer:       {model: cmat_hoi, temporal: none}
+  pooling_cls:          {model: cmat_hoi, pooling: cls}
+  pooling_avg:          {model: cmat_hoi, pooling: avg}
+
+sets:
+  main:       [visual_meanpool, allstreams_meanpool, hoi_bilstm, cmat_hoi, cmat_hoi_md]
+  streams:    [streams_V, streams_P, streams_O, streams_H, streams_POH, streams_VP, streams_VPO]
+  components: [no_cross_attention, fusion_concat, fusion_mean, no_transformer, pooling_cls, pooling_avg]
+  leakage:    [visual_meanpool, cmat_hoi]          # run with --protocol random

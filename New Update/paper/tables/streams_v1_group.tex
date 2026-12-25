@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Stream ablation with the full CMAT-HOI architecture (test).}
+\label{tab:streams_v1_group}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Model & Params & Top-1 & Top-5 & Macro-F1 \\
+\midrule
+V & 3.87M & 74.7 $\pm$ 0.4 & 89.6 $\pm$ 0.1 & 67.4 $\pm$ 0.9 \\
+P & 3.37M & 33.8 $\pm$ 0.3 & 55.6 $\pm$ 0.3 & 31.1 $\pm$ 0.3 \\
+O & 3.35M & 12.7 $\pm$ 0.2 & 33.8 $\pm$ 0.3 & 9.5 $\pm$ 0.3 \\
+H & 3.35M & 19.0 $\pm$ 0.5 & 43.8 $\pm$ 0.0 & 16.9 $\pm$ 1.0 \\
+P+O+H & 4.43M & 35.3 $\pm$ 0.7 & 57.9 $\pm$ 0.6 & 34.0 $\pm$ 0.8 \\
+V+P & 4.16M & 75.7 $\pm$ 0.4 & \textbf{90.2 $\pm$ 0.4} & \textbf{68.9 $\pm$ 0.5} \\
+V+P+O & 4.95M & \textbf{76.0 $\pm$ 0.7} & 89.6 $\pm$ 0.5 & 68.0 $\pm$ 0.9 \\
+CMAT-HOI & 5.22M & 75.7 $\pm$ 0.9 & 89.4 $\pm$ 0.9 & 68.6 $\pm$ 1.1 \\
+\bottomrule
+\end{tabular}}
+\end{table}

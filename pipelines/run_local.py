@@ -28,7 +28,7 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 
 # Ensure repository root is on sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -128,7 +128,7 @@ def verify_dataset_features(features_dir: Path) -> bool:
 
     if not train_dir.exists() or not test_dir.exists():
         print(f"[ERROR] Features folders not found at: {features_dir}")
-        print("Please run extraction first: python run_local.py --extract")
+        print("Please run extraction first: python pipelines/run_local.py --extract")
         return False
 
     train_classes = sorted([d.name for d in train_dir.iterdir() if d.is_dir()])
@@ -639,11 +639,11 @@ def main():
 
     if not (args.extract or args.verify or args.train or args.test):
         print("Please specify a command:")
-        print("  python run_local.py --train                 # Train CMAT-HOI Transformer & generate diagrams")
-        print("  python run_local.py --test                  # Evaluate model on test split")
-        print("  python run_local.py --extract               # Extract all features from Model Data")
-        print("  python run_local.py --verify                # Verify feature tensors")
-        print("  python run_local.py --all                   # Complete pipeline")
+        print("  python pipelines/run_local.py --train       # Train CMAT-HOI Transformer & generate diagrams")
+        print("  python pipelines/run_local.py --test        # Evaluate model on test split")
+        print("  python pipelines/run_local.py --extract     # Extract all features from Model Data")
+        print("  python pipelines/run_local.py --verify      # Verify feature tensors")
+        print("  python pipelines/run_local.py --all         # Complete pipeline")
 
 
 if __name__ == "__main__":

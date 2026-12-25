@@ -47,25 +47,25 @@ E:\Akhi Thesis\Model Data\
 
 ## 💻 Medium 1: Local Machine Execution (VS Code / PowerShell)
 
-### Method A: Command-Line Interface (`run_local.py`)
+### Method A: Command-Line Interface (`pipelines/run_local.py`)
 
 Open your PowerShell terminal in `E:\Akhi Thesis`:
 
 #### 1. Train CMAT-HOI (Full 82 Sports Classes)
 Runs in ~3 minutes with 0ms RAM preloading and mixed-precision FP16:
 ```powershell
-python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
+python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
 ```
 
 #### 2. Evaluate Trained Checkpoint on Test Set
 Evaluates all 2,743 test videos and computes Top-1 and Top-5 accuracy:
 ```powershell
-python run_local.py --test --checkpoint checkpoints/M7/best_model.pth
+python pipelines/run_local.py --test --checkpoint checkpoints/M7/best_model.pth
 ```
 
 #### 3. Re-Verify Tensor Integrity (Pre-Flight Check)
 ```powershell
-python run_local.py --verify --features-dir "data/features"
+python pipelines/run_local.py --verify --features-dir "data/features"
 ```
 
 ---
@@ -77,7 +77,7 @@ Use Google Colab when you want cloud GPU acceleration with Google Drive persiste
 ### Step-by-Step Instructions:
 
 1. **Prepare the Dataset in Google Drive**:
-   - Zip `Model Data` to `Model Data.zip`.
+   - Use `archives/Model Data.zip` (or zip `Model Data/` to `Model Data.zip`).
    - Place `Model Data.zip` into your Google Drive root (`MyDrive/Model Data.zip`).
 
 2. **Open the Colab Notebook**:
@@ -100,11 +100,11 @@ Use Google Colab when you want cloud GPU acceleration with Google Drive persiste
      ```
    - **Cell 4**: Train CMAT-HOI:
      ```bash
-     !python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
+     !python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
      ```
    - **Cell 5**: Launch Gradio Web App with public shareable link:
      ```bash
-     !python app_web.py --share
+     !python apps/app_web.py --share
      ```
 
 ---
@@ -117,7 +117,7 @@ Kaggle provides free access to NVIDIA Tesla P100 GPUs (up to 30 hours per week).
 
 1. **Upload Dataset to Kaggle**:
    - Go to [Kaggle Datasets](https://www.kaggle.com/datasets) -> Click **New Dataset**.
-   - Upload `Model Data.zip`. Name it `sports-model-data`.
+   - Upload `archives/Model Data.zip`. Name it `sports-model-data`.
 
 2. **Create Kaggle Notebook**:
    - Under **Accelerator**, choose **GPU P100**.
@@ -137,32 +137,32 @@ We provide **4 complete environments** to test custom videos and scan live camer
 ### 1. Modern Streamlit Web Dashboard *(Recommended for Browsers)*
 Features drag-and-drop video upload, side-by-side original vs annotated playback, attention metrics, and Top-5 probability bars:
 ```powershell
-streamlit run app_streamlit.py
+streamlit run apps/app_streamlit.py
 ```
 
 ### 2. Standalone Windows Desktop GUI *(Recommended for Offline/Native Use)*
 A native Windows Tkinter GUI app with file picker, instant video analysis, and looping OpenCV preview:
 ```powershell
-python app_desktop.py
+python apps/app_desktop.py
 ```
 
 ### 3. Asynchronous Live Webcam Scanner *(Recommended for Real-Time Camera)*
 A multi-threaded OpenCV scanner that captures webcam frames and predicts sports gestures at **30+ FPS** without UI freezing:
 ```powershell
 # Scan live webcam:
-python demo_realtime.py --camera 0
+python apps/demo_realtime.py --camera 0
 
 # Test any custom video file:
-python demo_realtime.py --video "path/to/my_video.mp4"
+python apps/demo_realtime.py --video "path/to/my_video.mp4"
 
 # Test and export annotated MP4 video:
-python demo_realtime.py --video "test.mp4" --output "annotated_output.mp4"
+python apps/demo_realtime.py --video "test.mp4" --output "annotated_output.mp4"
 ```
 
 ### 4. Gradio Cloud Web App *(Recommended for Colab / Remote)*
 Generates a shareable URL (`https://xxxx.gradio.live`) to test videos from any device:
 ```powershell
-python app_web.py --share
+python apps/app_web.py --share
 ```
 
 ---

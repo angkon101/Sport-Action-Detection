@@ -1,0 +1,72 @@
+% ==============================================================================
+\section{Results}
+\label{sec:results}
+% ==============================================================================
+
+\input{sections/results_audit}
+
+% ------------------------------------------------------------------------------
+\subsection{Main Comparison}
+\label{sec:main}
+% ------------------------------------------------------------------------------
+% TEXT WRITTEN FROM results/robust/group/analysis/paper_numbers.json AFTER THE ROBUST RUNS
+\input{tables/main_robust_group}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{curves_robust_group.pdf}
+\caption{Training loss and validation top-1 (mean $\pm$ s.d.\ over three seeds, group protocol, robust recipe).}
+\label{fig:curves}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{What Each Stream Contributes}
+\label{sec:streams}
+% ------------------------------------------------------------------------------
+\input{tables/streams_robust_group}
+
+% ------------------------------------------------------------------------------
+\subsection{What Each Component Contributes}
+\label{sec:components}
+% ------------------------------------------------------------------------------
+\input{tables/components_robust_group}
+
+% ------------------------------------------------------------------------------
+\subsection{Robustness to Missing Streams}
+\label{sec:masking}
+% ------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{masking_robust_group.pdf}
+\caption{Test top-1 when streams are withheld at inference (replaced by their missing tokens), with and without modality dropout during training. Mean $\pm$ s.d.\ over three seeds.}
+\label{fig:masking}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{Per-Class Behaviour and Errors}
+\label{sec:perclass}
+% ------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{per_class_f1_robust_group.pdf}
+\caption{Per-class test F1 of the final model (mean over seeds), sorted. UCF Sports viewpoint subclasses are highlighted.}
+\label{fig:perclass}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{What the Model Attends To}
+\label{sec:xai}
+% ------------------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\columnwidth]{gates_robust_group.pdf}
+\caption{Mean GMFU gate weight per stream (V, P, O, H) for the classes with the highest and lowest visual weight (seed 0).}
+\label{fig:gates}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{joint_saliency_robust_group.pdf}
+\caption{Share of the pose-input gradient of the predicted logit falling on each COCO joint (position, confidence and velocity combined), averaged over the test clips of each class (seed 0). A uniform spread corresponds to $100/17\approx5.9\%$.}
+\label{fig:saliency}
+\end{figure*}

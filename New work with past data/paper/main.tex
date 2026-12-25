@@ -1,0 +1,46 @@
+\documentclass[10pt,journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{CMAT-HOI Revisited: Cross-Modal Attention for Sports Action Recognition under a Leakage-Free Protocol}
+
+\author{Author~One,~Author~Two,~and~Author~Three%
+\thanks{Code, splits, configuration files and per-run logs for every number in this paper are released with the manuscript.}}
+
+\markboth{Manuscript,~December~2026}%
+{CMAT-HOI Revisited}
+
+\maketitle
+
+\input{sections/abstract}
+
+\begin{IEEEkeywords}
+Sports action recognition, human--object interaction, multimodal fusion, cross-modal attention, missing modalities, evaluation leakage, reproducibility.
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/discussion}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,29 @@
+% ------------------------------------------------------------------------------
+\subsection{Re-examining the Original Evaluation}
+\label{sec:leakage}
+% ------------------------------------------------------------------------------
+Before evaluating the rebuilt system, we re-ran the original setting: the thesis's cached (v1) features with the clip-level 70/30 split. Table~\ref{tab:audit} contrasts it with the leakage-free group protocol on the \emph{same} features and code.
+
+\begin{table}[t]
+\centering
+\caption{Effect of the evaluation protocol and of feature integrity, using the original (v1) cached features. Test top-1 (\%), mean $\pm$ s.d.\ over three seeds; validation top-1 in parentheses.}
+\label{tab:audit}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Model (v1 features) & Random 70/30 (leaky) & Group (leakage-free) \\
+\midrule
+Visual average-pool & 96.94 $\pm$ 0.08 (97.40) & 78.76 $\pm$ 0.22 (77.71) \\
+CMAT-HOI (thesis recipe) & 82.40 $\pm$ 3.11 (97.50) & 75.68 $\pm$ 0.92 (74.67) \\
+\midrule
+\multicolumn{3}{@{}l}{\footnotesize Thesis report: 90.19 (best of 45 epochs selected on test; last epoch 69.23).}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Leakage inflates accuracy by about 18 points.} On the random split a frozen ResNet-50 averaged over time, with a two-layer MLP, reaches 96.94\% top-1, higher than the 90.19\% the thesis reported for CMAT-HOI. Under the group protocol the same model drops to 78.76\%. Since 98.0\% of random-split test clips share actor and scene with training clips (Section~\ref{sec:protocols}), the 18.2-point gap is a direct measure of scene and actor memorisation~\cite{kaufman2012leakage,li2018resound}. The random split cannot rank models that differ in how much they rely on context, which is exactly what CMAT-HOI is designed to change.
+
+\textbf{Incomplete test features hurt the multimodal model.} In the v1 cache, 87.9\% of training clips but only 5.9\% of test clips contain any pose detection (5.8\% for objects); the remaining test clips carry all-zero pose, object and HOI tensors. We traced this to FP16 autocast, under which the torchvision detectors return no detections on our GPU. Validation clips are drawn from the training partition and are therefore complete. This explains the pattern in Table~\ref{tab:audit}: CMAT-HOI reaches 97.50\% validation but 82.40 $\pm$ 3.11\% test accuracy, with large seed variance. Its GMFU assigns pose a mean weight of 0.36, so zeroed pose inputs actively mislead it. Withholding the empty streams at test time raises accuracy to 95.1\% (visual only), and on the 140 test clips whose detections cover at least 75\% of frames the model (seed 0) scores 92.1\%, versus 77.2\% on the 2,581 clips with detections in fewer than 25\% of frames. On this split the visual baseline is better than CMAT-HOI on every seed (McNemar $p<10^{-78}$).
+
+\textbf{The original headline was selected on the test set.} The thesis's 90.19\% is the maximum over 45 epochs of test accuracy (the last epoch scored 69.23\%), and the M1--M6 ablation values were constants in the evaluation script rather than measurements. Together with the two effects above, this means the original numbers cannot be used to judge the architecture. All further results use the re-extracted (v2) features, the group protocol and validation-only selection.

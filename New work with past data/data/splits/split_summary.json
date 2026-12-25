@@ -1,0 +1,140 @@
+{
+ "num_clips": 9151,
+ "num_classes": 82,
+ "ucf101_classes": [
+  "Archery",
+  "BalanceBeam",
+  "BaseballPitch",
+  "Basketball",
+  "BasketballDunk",
+  "BenchPress",
+  "Biking",
+  "Billiards",
+  "BodyWeightSquats",
+  "Bowling",
+  "BoxingPunchingBag",
+  "BoxingSpeedBag",
+  "BreastStroke",
+  "CleanAndJerk",
+  "CliffDiving",
+  "CricketBowling",
+  "CricketShot",
+  "Diving",
+  "Fencing",
+  "FieldHockeyPenalty",
+  "FloorGymnastics",
+  "FrisbeeCatch",
+  "FrontCrawl",
+  "GolfSwing",
+  "HammerThrow",
+  "HandstandPushups",
+  "HandstandWalking",
+  "HighJump",
+  "HorseRace",
+  "HorseRiding",
+  "HulaHoop",
+  "IceDancing",
+  "JavelinThrow",
+  "JugglingBalls",
+  "JumpRope",
+  "JumpingJack",
+  "Kayaking",
+  "LongJump",
+  "Lunges",
+  "Nunchucks",
+  "ParallelBars",
+  "PoleVault",
+  "PommelHorse",
+  "PullUps",
+  "Punch",
+  "PushUps",
+  "Rafting",
+  "RockClimbingIndoor",
+  "RopeClimbing",
+  "Rowing",
+  "Shotput",
+  "SkateBoarding",
+  "Skiing",
+  "Skijet",
+  "SkyDiving",
+  "SoccerJuggling",
+  "SoccerPenalty",
+  "StillRings",
+  "SumoWrestling",
+  "Surfing",
+  "Swing",
+  "TableTennisShot",
+  "TaiChi",
+  "TennisSwing",
+  "ThrowDiscus",
+  "TrampolineJumping",
+  "UnevenBars",
+  "VolleyballSpiking",
+  "WallPushups"
+ ],
+ "ucfsports_classes": [
+  "Diving-Side",
+  "Golf-Swing-Back",
+  "Golf-Swing-Front",
+  "Golf-Swing-Side",
+  "Kicking-Front",
+  "Kicking-Side",
+  "Lifting",
+  "Riding-Horse",
+  "Run-Side",
+  "SkateBoarding-Front",
+  "Swing-Bench",
+  "Swing-SideAngle",
+  "Walk-Front"
+ ],
+ "group": {
+  "counts": {
+   "test": 2600,
+   "val": 1096,
+   "train": 5455
+  },
+  "unassigned": 0,
+  "classes_missing_in": {
+   "train": [],
+   "val": [
+    "Diving-Side",
+    "Golf-Swing-Back",
+    "Golf-Swing-Front",
+    "Golf-Swing-Side",
+    "Lifting",
+    "SkateBoarding-Front",
+    "Swing-Bench",
+    "Swing-SideAngle",
+    "Walk-Front"
+   ],
+   "test": []
+  },
+  "leakage": {
+   "test_clips": 2600,
+   "test_clips_with_group_in_train": 0,
+   "leak_rate": 0.0
+  }
+ },
+ "random": {
+  "counts": {
+   "test": 2743,
+   "val": 641,
+   "train": 5767
+  },
+  "unassigned": 0,
+  "classes_missing_in": {
+   "train": [],
+   "val": [
+    "Golf-Swing-Back",
+    "Golf-Swing-Side",
+    "Lifting"
+   ],
+   "test": []
+  },
+  "leakage": {
+   "test_clips": 2743,
+   "test_clips_with_group_in_train": 2689,
+   "leak_rate": 0.980313525337222
+  }
+ }
+}

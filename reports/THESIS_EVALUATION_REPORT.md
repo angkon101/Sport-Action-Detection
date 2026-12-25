@@ -157,29 +157,29 @@ All 7 publication-quality thesis figures are located in `diagrams/M7/`:
 ### 1. Training & Validation Learning Curves
 The model was trained for 45 epochs with learning rate $4 \times 10^{-4}$ using a linear warmup (3 epochs) and cosine decay schedule.
 
-- **Loss Curves**: [`diagrams/M7/loss_curves.png`](diagrams/M7/loss_curves.png)
+- **Loss Curves**: [`diagrams/M7/loss_curves.png`](../diagrams/M7/loss_curves.png)
   Training and Validation Focal Loss progression across 45 epochs showing smooth, stable convergence without gradient explosion or divergence.
-- **Accuracy Curves**: [`diagrams/M7/accuracy_curves.png`](diagrams/M7/accuracy_curves.png)
+- **Accuracy Curves**: [`diagrams/M7/accuracy_curves.png`](../diagrams/M7/accuracy_curves.png)
   Top-1 (90.19%) and Top-5 (99.02%) accuracy progression. Near-perfect Top-5 accuracy confirms that the correct sport is almost always within the top predictions.
 
 ### 2. Confusion Matrix Across All 82 Categories
-- **Confusion Matrix**: [`diagrams/M7/confusion_matrix_82.png`](diagrams/M7/confusion_matrix_82.png)
+- **Confusion Matrix**: [`diagrams/M7/confusion_matrix_82.png`](../diagrams/M7/confusion_matrix_82.png)
   Normalized Confusion Matrix across all 82 fine-grained sports categories. A crisp, prominent diagonal demonstrates high inter-class discriminability.
 
 ### 3. Per-Class Accuracy Rankings
-- **Per-Class Accuracy Bar**: [`diagrams/M7/per_class_accuracy.png`](diagrams/M7/per_class_accuracy.png)
+- **Per-Class Accuracy Bar**: [`diagrams/M7/per_class_accuracy.png`](../diagrams/M7/per_class_accuracy.png)
   Top 10 highest-performing sports categories vs Top 10 most challenging categories (Mean Accuracy: 90.19%).
 
 ### 4. Temporal Attention Allocation
-- **Temporal Attention Weights**: [`diagrams/M7/temporal_attention_weights.png`](diagrams/M7/temporal_attention_weights.png)
+- **Temporal Attention Weights**: [`diagrams/M7/temporal_attention_weights.png`](../diagrams/M7/temporal_attention_weights.png)
   Temporal Attention Allocation across the 16 video frames. Peaks correspond to critical motion moments (e.g., ball release in BaseballPitch or club strike in GolfSwing).
 
 ### 5. Metric Distribution Analysis
-- **Metric Distribution**: [`diagrams/M7/metric_distribution_82.png`](diagrams/M7/metric_distribution_82.png)
+- **Metric Distribution**: [`diagrams/M7/metric_distribution_82.png`](../diagrams/M7/metric_distribution_82.png)
   Statistical distribution of Precision (Mean: 0.88), Recall (Mean: 0.86), and F1-Scores (Mean: 0.86) across all 82 sports categories.
 
 ### 6. Multimodal Ablation Study (M1 to M7)
-- **Ablation Comparison**: [`diagrams/M7/multimodal_ablation_comparison.png`](diagrams/M7/multimodal_ablation_comparison.png)
+- **Ablation Comparison**: [`diagrams/M7/multimodal_ablation_comparison.png`](../diagrams/M7/multimodal_ablation_comparison.png)
   Multimodal Stream Contribution & Ablation Benchmark comparing M1 through M7.
 
 | Configuration | Enabled Modalities | Fusion Strategy | Top-1 Test Accuracy | Key Takeaway |
@@ -198,17 +198,17 @@ The model was trained for 45 epochs with learning rate $4 \times 10^{-4}$ using 
 
 To enable seamless user verification, testing on custom sports videos, and live camera feeds, we engineered 4 distinct interfaces:
 
-1. **Streamlit Web Dashboard (`app_streamlit.py`)**:
-   - Launch: `streamlit run app_streamlit.py`
+1. **Streamlit Web Dashboard (`apps/app_streamlit.py`)**:
+   - Launch: `streamlit run apps/app_streamlit.py`
    - Features: Drag-and-drop video uploader, side-by-side original vs annotated playback, attention metrics, and Top-5 probability bars.
-2. **Standalone Windows Desktop GUI (`app_desktop.py`)**:
-   - Launch: `python app_desktop.py`
+2. **Standalone Windows Desktop GUI (`apps/app_desktop.py`)**:
+   - Launch: `python apps/app_desktop.py`
    - Features: Native Windows desktop app with file picker, instant analysis, Top-5 ranking table, and embedded looping OpenCV playback.
-3. **Live Camera Scanner (`demo_realtime.py`)**:
-   - Launch: `python demo_realtime.py --camera 0`
+3. **Live Camera Scanner (`apps/demo_realtime.py`)**:
+   - Launch: `python apps/demo_realtime.py --camera 0`
    - Features: Decoupled multi-threaded OpenCV scanner that captures webcam frames and delivers real-time sports gesture classification at **30+ FPS** without UI freezing.
-4. **Cloud-Shareable Gradio App (`app_web.py`)**:
-   - Launch: `python app_web.py --share`
+4. **Cloud-Shareable Gradio App (`apps/app_web.py`)**:
+   - Launch: `python apps/app_web.py --share`
    - Features: Generates a public HTTPS link accessible on any browser or mobile device, with in-browser webcam recording.
 
 ---
@@ -218,24 +218,24 @@ To enable seamless user verification, testing on custom sports videos, and live 
 ### Medium 1: Local Machine (Windows / VS Code)
 ```powershell
 # 1. Train full CMAT-HOI model in ~3 minutes (with 0ms RAM caching):
-python run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
+python pipelines/run_local.py --train --model-mode M7 --arch transformer --epochs 45 --batch-size 64 --lr 0.0004
 
 # 2. Evaluate checkpoint on test split:
-python run_local.py --test --checkpoint checkpoints/M7/best_model.pth
+python pipelines/run_local.py --test --checkpoint checkpoints/M7/best_model.pth
 
 # 3. Launch the Streamlit dashboard:
-streamlit run app_streamlit.py
+streamlit run apps/app_streamlit.py
 ```
 
 ### Medium 2: Google Colab
-1. Upload `Model Data.zip` to Google Drive root.
+1. Upload `archives/Model Data.zip` to Google Drive root.
 2. Open `notebooks/1_Google_Colab_HOI_BiLSTM.ipynb` in Colab.
 3. Select **Runtime -> Change runtime type -> T4 GPU**.
 4. Run cells sequentially: mounts Google Drive, unzips data, trains CMAT-HOI, and displays diagrams.
-5. Launch the Gradio shareable web app with `!python app_web.py --share`.
+5. Launch the Gradio shareable web app with `!python apps/app_web.py --share`.
 
 ### Medium 3: Kaggle
-1. Upload `Model Data.zip` as a Kaggle Dataset named `sports-model-data`.
+1. Upload `archives/Model Data.zip` as a Kaggle Dataset named `sports-model-data`.
 2. Open `notebooks/2_Kaggle_HOI_BiLSTM.ipynb` in Kaggle.
 3. Select **GPU P100**, toggle **Internet On**, and execute cells.
 4. Download the generated zip archive containing `best_model.pth` and all 7 diagrams directly from Kaggle's Output pane.

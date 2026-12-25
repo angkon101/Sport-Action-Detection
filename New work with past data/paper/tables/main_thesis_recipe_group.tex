@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Test results (group protocol, mean $\pm$ s.d. over 3 seeds).}
+\label{tab:main_thesis_recipe_group}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+Model & Params & Top-1 & Top-5 & Macro-F1 & UCF101 (69) & UCF Sports (13) \\
+\midrule
+ResNet-50 + temporal avg-pool (visual) & 1.10M & 78.8 $\pm$ 0.2 & 93.1 $\pm$ 0.1 & 72.5 $\pm$ 0.6 & 79.5 $\pm$ 0.2 & 37.1 $\pm$ 1.1 \\
+Temporal avg-pool, 4 streams & 1.15M & \textbf{79.3 $\pm$ 0.7} & \textbf{93.2 $\pm$ 0.4} & \textbf{73.2 $\pm$ 1.1} & \textbf{80.0 $\pm$ 0.6} & \textbf{38.6 $\pm$ 4.9} \\
+HOI-BiLSTM (thesis baseline) & 4.17M & 77.7 $\pm$ 0.2 & 91.1 $\pm$ 0.5 & 70.1 $\pm$ 0.5 & 78.6 $\pm$ 0.3 & 28.0 $\pm$ 3.9 \\
+CMAT-HOI & 5.22M & 75.7 $\pm$ 0.9 & 89.4 $\pm$ 0.9 & 68.6 $\pm$ 1.1 & 76.4 $\pm$ 0.9 & 31.1 $\pm$ 1.1 \\
+CMAT-HOI + modality dropout & 5.22M & 74.5 $\pm$ 0.3 & 90.0 $\pm$ 0.8 & 67.8 $\pm$ 0.8 & 75.2 $\pm$ 0.4 & 34.1 $\pm$ 4.9 \\
+\bottomrule
+\end{tabular}}
+\end{table}

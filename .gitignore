@@ -35,9 +35,13 @@ wandb/
 checkpoints/
 logs/
 experiments/
-reports/
+**/reports/*
+!reports/THESIS_EVALUATION_REPORT.md
+!reports/THESIS_EVALUATION_REPORT.html
+!reports/THESIS_EVALUATION_REPORT.pdf
 outputs/
 results/
+archives/
 
 # Allow extracted multimodal features
 !data/features/
